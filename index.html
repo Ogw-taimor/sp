@@ -114,7 +114,8 @@ const Q=[
 ["Developmental Disturbances of Teeth","Union of two teeth by cementum alone is called ______, whereas union involving dentin is called ______.",["Concrescence – gemination","Concrescence – dilaceration","Gemination – fusion","Concrescence – fusion"],3],
 ["Developmental Disturbances of Teeth","Teeth that erupt within the first 30 days after birth are called:",["Natal teeth","Neonatal teeth","Primary teeth","Prenatal teeth"],1],
 ["Developmental Disturbances of Teeth","Ghost teeth are characteristic of:",["Dens invaginatus","Regional odontodysplasia","Dentin dysplasia","None of the above"],1],
-["Developmental Disturbances of Teeth","Gemination occurs due to:",["Division of a single tooth bud after calcification","Division of a single tooth bud before calcification","Fusion of two tooth buds before calcification","Fusion of two teeth after calcification"],1]
+["Developmental Disturbances of Teeth","Gemination occurs due to:",["Division of a single tooth bud after calcification","Division of a single tooth bud before calcification","Fusion of two tooth buds before calcification","Fusion of two teeth after calcification"],1],
+["Dental Caries","The lateral extension of dentinal tubules caused by bacterial proliferation is called:",["Liquefaction foci","Beading","Transverse clefts","None of the above"],1]
 ];
 const W=[
 ["Short Accounts","Pierre Robin sequence","Definition: mandibular hypoplasia, glossoptosis and usually U-shaped cleft palate. Small/retruded mandible allows the tongue to fall backward, especially when supine, causing airway obstruction, cyanosis and feeding difficulty. May affect speech and development."],
@@ -175,7 +176,7 @@ const EXPLAIN=["Fibrous dysplasia is a fibro-osseous developmental lesion, not a
 "Intracellular storage polysaccharides of oral bacteria are glycogen-like and structurally similar to amylopectin.",
 "Early colonizers include Streptococcus sanguinis and other mitis-group streptococci; mutans streptococci generally establish later.",
 "The commonly taught critical pH for enamel is approximately 5.5, although the exact value varies with the surrounding mineral and fluid conditions.",
-"Beading is the rosary-like lateral distension of dentinal tubules caused by bacterial proliferation; liquefaction foci result from coalescence of these distended tubules.",
+,
 "Stafne bone cavity is a developmental lingual depression of the mandible that commonly contains salivary gland tissue.",
 "Bohn's nodules are benign inclusion cysts of newborns, usually found on the buccal or lingual aspects of the alveolar ridges.",
 "The leading explanation is that nasolabial cysts arise from epithelial remnants of the nasolacrimal duct.",
@@ -215,7 +216,8 @@ const EXPLAIN=["Fibrous dysplasia is a fibro-osseous developmental lesion, not a
 "Concrescence is union by cementum only; fusion is union of developing tooth germs involving dentin.",
 "Natal teeth are present at birth; neonatal teeth erupt during the first 30 days after birth.",
 "Regional odontodysplasia produces poorly mineralized teeth with thin enamel and dentin and a characteristic ghost-like radiographic appearance.",
-"Gemination results from an attempted division of a single tooth germ before completion of calcification; the tooth often has a bifid crown."];
+"Gemination results from an attempted division of a single tooth germ before completion of calcification; the tooth often has a bifid crown.",
+"Beading is the rosary-like lateral distension of dentinal tubules caused by bacterial proliferation; liquefaction foci result from coalescence of these distended tubules."];
 let mode="solve",filter="All",answers={};try{answers=JSON.parse(localStorage.getItem("aqady_answers")||"{}")||{}}catch(e){answers={}}let query="";const app=document.getElementById("app");document.getElementById("mcCount").textContent=Q.length;
 function render(){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===mode));if(mode==="written"){renderWritten();return}renderQuiz()}
 function renderQuiz(){const cats=["All",...new Set(Q.map(q=>q[0]))];const list=Q.map((q,i)=>({q:q,i:i})).filter(x=>(mode!=="answered"||answers[x.i]===x.q[3])&&(filter==="All"||x.q[0]===filter)&&(!query||x.q[1].toLowerCase().includes(query.toLowerCase())));const done=Object.keys(answers).length;let s='<div class="toolbar"><div class="filters">';cats.forEach(c=>s+='<button class="filter '+(filter===c?'active':'')+'" data-filter="'+c+'">'+c+'</button>');s+='</div><input class="search" id="search" placeholder="Search questions..." value="'+query.replaceAll('"','&quot;')+'"></div><div class="toolbar"><span class="muted">'+(mode==="solve"?"Choose an answer for instant feedback." :"All questions • your choice and the correct answer are highlighted")+'</span><div class="progress"><i style="width:'+(done/Q.length*100)+'%"></i></div><button class="filter" id="reset">Reset progress</button></div>';if(!list.length)s+='<div class="empty">'+(mode==="answered"?"You have not answered any questions yet.":"No questions found in this view.")+'</div>';list.forEach(x=>s+=card(x.q,x.i));app.innerHTML=s;app.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});app.querySelector("#search").oninput=e=>{query=e.target.value;renderQuiz();const el=app.querySelector("#search");el.focus();el.setSelectionRange(query.length,query.length)};app.querySelector("#reset").onclick=()=>{answers={};localStorage.removeItem("aqady_answers");render()};app.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>{const i=+b.dataset.index;if(mode==="solve"&&answers[i]===undefined){answers[i]=+b.dataset.choice;localStorage.setItem("aqady_answers",JSON.stringify(answers));render()}})}
